@@ -23,7 +23,7 @@ Truy cập http://127.0.0.1:8775/. Bản đồ đầu tiên khi mở là **Rừn
 - `web/js/config/{team,algorithms,terrain,maps}.js` chứa thành viên, danh mục thuật toán, biểu tượng, chi phí và bản đồ.
 - `web/js/model/problem.js` chứa bộ năm, mô tả trạng thái, mục tiêu và trọng số đề xuất.
 - `web/js/ui/{map-view,controls,state-panel,trace-view}.js` xử lý bốn vùng tương tác. `web/js/main.js` kết nối các vùng bằng namespace `RescueApp`.
-- `kiem-tra/` chứa ảnh chụp và báo cáo nghiệm thu. `AI_USAGE.md` ghi phạm vi dùng AI. Hai tệp Markdown trong `web/` là bản sao của tài liệu ở thư mục cha, để footer mở được khi phục vụ riêng thư mục web.
+- `AI_USAGE.md` ghi phạm vi dùng AI. Hai tệp Markdown trong `web/` là bản sao của tài liệu ở thư mục cha, để footer mở được khi phục vụ riêng thư mục web.
 
 ## Giả định và những điểm cần chốt
 
