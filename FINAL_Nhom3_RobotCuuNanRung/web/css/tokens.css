@@ -1,0 +1,15 @@
+:root {
+  /* Chrome computed contrast: page text 15.66:1, secondary text on panel 9.11:1,
+     CTA 11.59:1, control boundary 6.83:1, stream cell boundary 4.38:1. */
+  color-scheme:dark;
+  --c-bg:#0a120e; --c-surface:#111c16; --c-surface-2:#19281f; --c-line:#35473b; --c-control:#a2b19f;
+  --c-ink:#e4ebe5; --c-ink-2:#b0bfb3; --c-moss:#b4d86d; --c-moss-ink:#0d1406; --c-river:#81cbd2;
+  --c-mist:#b9c6bf; --c-ember:#ffb347; --c-fire:#ff8149; --c-critical:#ff8887; --c-smoke:#6b625c; --c-focus:#fde68a;
+  --trail:#473d2b; --forest:#254030; --hill:#3c432c; --stream:#22494e; --rock:#39403e; --log:#47392d;
+  --slide:#4b362f; --fire:#562d23; --fog:#394440; --base:#35492b; --charge:#354329;
+  --font-body:"Be Vietnam Pro",system-ui,"Segoe UI",sans-serif; --font-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Code",Consolas,monospace; --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem; --s-6:2rem;
+  --r-panel:10px; --r-control:6px; --shadow:0 5px 18px #0002; --z-focus:3;
+  --gutter:clamp(1rem,3vw,3rem); --max:1720px;
+  /* Mobile <768px; tablet 768–1199px; desktop from 1200px. */
+}
