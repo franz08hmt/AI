@@ -60,3 +60,9 @@ RescueApp.registerAlgorithm({
 2. Cài BFS và UCS, đối chiếu số bước và chi phí. Cắm kết quả, trace và hoạt ảnh vào UI. Sau đó làm IDS, Greedy, A* và RBFS, so A* với UCS.
 3. Chốt trọng số, seed và cách tính chi phí một tuyến. Cài HC, SA, LBS. Tiếp theo mô hình hóa biến, miền, ràng buộc rồi cài Backtracking, Forward Checking và AC-3.
 4. Thêm kết quả hành động không tất định, belief state, quan sát từng phần và LRTA*. Sau khi giảng viên chốt mô hình đối kháng, triển khai Minimax, Alpha-Beta và Expectimax.
+
+## Tiến độ phân công
+
+Phúc phụ trách BFS, Greedy, Hill Climbing, Backtracking, AND-OR và Minimax. Tài phụ trách UCS, A*, Simulated Annealing, Forward Checking, Belief-state và Alpha-Beta. Thái phụ trách IDS, RBFS, Local Beam Search, AC-3, LRTA* và Expectimax.
+
+Mã nguồn giai đoạn tiếp theo được phát triển trên nhánh của từng thành viên. Nhánh Tài đang phát triển UCS và A*; các chức năng khác vẫn đang chờ cài đặt và kiểm thử. Tham khảo trạng thái và hướng dẫn trong chính nhánh trước khi trình bày.
