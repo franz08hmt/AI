@@ -1,7 +1,7 @@
 (() => {
   const app = RescueApp;
   const {element:el,byId:get,terrain} = app;
-  let mapIndex = 1, cells, robot, base, cursor, zoom = 1, brush = "f";
+  let mapIndex = 2, cells, robot, base, cursor, zoom = 1, brush = "f", startRobot, playback=null;
   const grid = get("luoi");
   const severity = key => /^[123]$/.test(key);
   const location = index => {
@@ -19,7 +19,11 @@
     return terrain[key].cost ? "Đi qua được · chi phí "+terrain[key].cost : "Chặn đường";
   }
   function drawCell(index) {
-    const key = cells[index], cell = grid.querySelector('[data-index="'+index+'"]');
+    let key = cells[index];
+    if(playback?.blocked?.includes(index)) key="T";
+    const victimIndex=playback?.victims.indexOf(index) ?? -1;
+    if(victimIndex>=0 && !(playback.mask & (1<<victimIndex))) key=".";
+    const cell = grid.querySelector('[data-index="'+index+'"]');
     const [r,c] = location(index);
     const label = "Hàng "+r+", cột "+c+": "+terrain[key].name+", "+describe(key)+(index===robot?", có robot":"");
     cell.className = "cell "+terrain[key].id;
@@ -48,6 +52,10 @@
     if (focus) cell.scrollIntoView({block:"nearest",inline:"nearest"});
   }
   function paint(index) {
+    app.invalidateResult?.();
+    playback=null;
+    robot=startRobot;
+    cells.forEach((_,i)=>drawCell(i));
     const previousRobot = robot, previousBase = base;
     if (brush==="R") {
       if (!terrain[cells[index]].cost) return app.say("Robot cần một ô đi qua được.");
@@ -61,13 +69,16 @@
       cells[index]=brush;
     }
     [index,previousRobot,robot,previousBase].forEach(drawCell);
+    startRobot=robot;
     update();
     app.say("Đã đặt "+terrain[brush].name+" tại "+location(index).join(", ")+".");
   }
   function loadMap(index) {
+    app.invalidateResult?.();
     mapIndex = Number(index);
+    playback=null;
     const rows = app.maps[mapIndex].rows;
-    cells=rows.join("").split(""); base=cells.indexOf("B"); robot=base; zoom=1;
+    cells=rows.join("").split(""); base=cells.indexOf("B"); robot=base; startRobot=base; zoom=1;
     grid.style.setProperty("--cols",rows[0].length);
     grid.style.setProperty("--zoom",zoom);
     grid.setAttribute("aria-rowcount",rows.length);
@@ -130,4 +141,21 @@
   }
   app.initMap=init;
   app.resetMap=()=>loadMap(mapIndex);
+  app.getProblem=()=>({cells:cells.slice(),columns:app.maps[mapIndex].rows[0].length,base,robot:startRobot,energy:app.maps[mapIndex].energy});
+  app.showPosition=pos=>{
+    const old=robot;
+    robot=pos;
+    drawCell(old);
+    drawCell(robot);
+  };
+  app.showState=(state,victims)=>{
+    playback={mask:state.mask,victims,blocked:state.blocked||[]};
+    robot=state.pos;
+    cells.forEach((_,i)=>drawCell(i));
+  };
+  app.clearPlayback=()=>{
+    if(!cells) return;
+    playback=null;robot=startRobot;
+    cells.forEach((_,i)=>drawCell(i));
+  };
 })();

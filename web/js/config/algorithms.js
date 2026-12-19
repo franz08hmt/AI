@@ -10,7 +10,7 @@
   app.registerAlgorithm = algorithm => app.algorithms.set(algorithm.id, algorithm);
   const num = (id,label,value,min,max,step,hint) => ({id,label,type:"number",default:value,min,max,step,hint});
   const seed = num("seed","Hạt giống",42,0,2147483647,1,"Cùng hạt giống để tái lập phép chọn.");
-  const depth = num("depth","Độ sâu cắt",4,1,20,1,"Số lượt nhìn trước khi dùng Eval.");
+  const depth = num("depth","Độ sâu cắt",4,1,4,1,"Số lượt nhìn trước khi dùng Eval, tối đa 4.");
   const heuristic = {id:"heuristic",label:"Heuristic h(n)",type:"select",default:"Xa nhất và về trạm",options:["Xa nhất và về trạm","h(n) = 0"],hint:"Cận dưới theo khoảng cách Manhattan."};
   const no = "Không bảo đảm";
   const finite = "Có, khi b hữu hạn";
@@ -37,6 +37,6 @@
   rows.forEach(([id,name,traceSchema,description,complete,optimal,time,space,params=[]],i)=>{
     const group = Object.keys(app.groups)[Math.floor(i/3)];
     const owner = Object.keys(app.team)[i%3];
-    app.registerAlgorithm({id,name,group,owner,traceSchema,description,properties:{complete,optimal,time,space},params,status:"chua-cai",studiedInClass:i<9,objective:app.groups[group].objective});
+    app.registerAlgorithm({id,name,group,owner,traceSchema,description,properties:{complete,optimal,time,space},params,status:"chua-cai",studiedInClass:i<9 || id==="belief",objective:app.groups[group].objective});
   });
 })();

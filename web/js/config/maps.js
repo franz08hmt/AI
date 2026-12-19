@@ -1,4 +1,5 @@
 RescueApp.maps = [
+  {name: "Minh họa belief-state (1 × 2)", energy: 10, rows: ["B1"]},
   {name: "Khoảnh rừng nhỏ (chạy tay)", energy: 40, rows: [
     "B.f..2", ".f#f..", "..~..^", "1.~f..", "..C..f"
   ]},

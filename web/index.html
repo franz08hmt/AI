@@ -16,6 +16,10 @@
 <script defer src="js/config/maps.js"></script>
 <script defer src="js/model/problem.js"></script>
 <script defer src="js/config/algorithms.js"></script>
+<script defer src="js/algorithms/route.js"></script>
+<script defer src="js/algorithms/ordering.js"></script>
+<script defer src="js/algorithms/belief.js"></script>
+<script defer src="js/algorithms/alpha-beta.js"></script>
 <script defer src="js/ui/map-view.js"></script>
 <script defer src="js/ui/controls.js"></script>
 <script defer src="js/ui/state-panel.js"></script>
@@ -31,7 +35,7 @@
 <fieldset><legend>Công cụ vẽ</legend><details open class="field"><summary>Công cụ vẽ</summary><p id="but" class="palette"></p></details></fieldset>
 <fieldset><legend>Thuật toán</legend><details open class="field"><summary>Thuật toán</summary><label for="nhom-tt">Nhóm thuật toán</label><select id="nhom-tt"></select><label for="thanh-vien">Theo thành viên</label><select id="thanh-vien"></select><label for="chon-tt">Thuật toán</label><select id="chon-tt"></select><p id="mo-ta"></p><dl id="tinh-chat"></dl></details></fieldset>
 <fieldset><legend>Tham số</legend><details open class="field"><summary>Tham số</summary><section id="tham-so" aria-label="Tham số đang chọn"></section></details></fieldset>
-<fieldset><legend>Điều khiển</legend><details open class="field"><summary>Điều khiển</summary><button type="button" disabled aria-describedby="gd">Tìm lời giải</button><button type="button" disabled aria-describedby="gd">Chạy robot</button><button type="button" disabled aria-describedby="gd">Từng bước</button><button type="button" disabled aria-describedby="gd">Tạm dừng</button><button type="button" id="reset">Đặt lại</button><p id="gd">Giai đoạn 1: chưa cài thuật toán</p><label for="toc-do">Tốc độ <output for="toc-do" id="nhan-toc-do">1×</output></label><input id="toc-do" type="range" min=".5" max="3" step=".5" value="1"></details></fieldset>
+<fieldset><legend>Điều khiển</legend><details open class="field"><summary>Điều khiển</summary><button type="button" disabled aria-describedby="gd">Tìm lời giải</button><button type="button" disabled aria-describedby="gd">Chạy robot</button><button type="button" disabled aria-describedby="gd">Từng bước</button><button type="button" disabled aria-describedby="gd">Tạm dừng</button><button type="button" id="reset">Đặt lại</button><p id="gd">Chọn thuật toán để xem trạng thái thực hiện.</p><label for="toc-do">Tốc độ <output for="toc-do" id="nhan-toc-do">1×</output></label><input id="toc-do" type="range" min=".5" max="3" step=".5" value="1"></details></fieldset>
 </form><figure class="map-panel" aria-labelledby="t-ban-do"><h3 id="t-ban-do">Bản đồ hiện trường</h3><p class="map-title"><strong id="ten-ban-do"></strong><span id="kich-thuoc"></span></p>
 <div class="map-scroll" tabindex="0" role="region" aria-label="Khung cuộn bản đồ"><!-- ARIA grid needs row and cell wrappers. --><div id="luoi" role="grid" aria-label="Bản đồ cứu nạn"></div></div>
 <p class="map-tools"><button type="button" id="nho">−</button><button type="button" id="lon">+</button><button id="chu-giai" type="button" aria-pressed="true">Chú giải</button></p><figcaption id="chu-thich"></figcaption><ul id="ky-hieu" class="legend"></ul><details open><summary>Lớp hiển thị</summary><p id="lop"></p></details><p>Dùng phím mũi tên để di chuyển. Nhấn <kbd>Enter</kbd> hoặc <kbd>Space</kbd> để vẽ.</p><p id="tom-tat" class="visually-hidden"></p></figure>

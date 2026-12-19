@@ -11,7 +11,7 @@
     const meter=el("meter",energy,{min:0,max:energy,low:energy*.2,high:energy*.6,optimum:energy,value:energy,"aria-label":"Năng lượng còn lại"});
     const list=get("trang-thai");
     list.replaceChildren();
-    for (const [label,value] of [["Vị trí robot","("+position.join(", ")+")"],["Năng lượng",energy+" / "+energy],["Chưa cứu",victims.length+" nạn nhân"],["Bước đầu",0]]) {
+    for (const [label,value] of [["Vị trí robot","("+position.join(", ")+")"],["Năng lượng",energy+" / "+energy],["Chưa cứu",victims.length+" nạn nhân"],["Số bước",0]]) {
       const dd=el("dd",value);
       if (label==="Năng lượng") dd.append(meter);
       list.append(el("dt",label),dd);
@@ -19,7 +19,11 @@
     const people=el("ul",null,{class:"victims"});
     for (const v of victims) people.append(el("li",v.level+" · "+app.terrain[v.level].name+" ("+v.position.join(", ")+")"));
     list.after(people);get("trang-thai").parentElement.querySelectorAll(".victims").forEach(other=>{if(other!==people)other.remove();});
-    const formulas={greedy:"f(n) = h(n)",rbfs:"F = max(g + h, F_cha) · f_limit",ucs:"Cực tiểu g(n)",lrta:"ρ = C_thực tế / C_biết trước",andor:"∀ kết quả, kế hoạch con đạt G"};
+    const formulas={greedy:"f(n) = h(n)",rbfs:"F = max(g + h, F_cha) · f_limit",ucs:"Cực tiểu g(n)",lrta:"ρ = C_thực tế / C_biết trước",andor:"∀ kết quả, kế hoạch con đạt G",
+      sa:"VALUE = −(bước đi + năng lượng + rủi ro + Σ pᵢtᵢ)",
+      fc:"∀i, Xᵢ ∈ Dᵢ ∧ all-different(X) ∧ ưu tiên ∧ tuyến khả thi",
+      belief:"∀s ∈ belief, kế hoạch đạt G",
+      "alpha-beta":"Eval = 100·Σ pᵢ đã cứu − 3·d_đích − chi phí"};
     get("cong-thuc").textContent=formulas[algorithm.id]||group.formula;
     get("huong").textContent=algorithm.objective;
     if (algorithm.group==="local") {
