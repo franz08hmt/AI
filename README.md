@@ -1,68 +1,47 @@
-# AI
-
-final-semester project about AI Robot
-
 # Robot cứu nạn trong rừng
 
-Đề T2 · Nhóm 3 · Trí tuệ nhân tạo · Giai đoạn 1
+Đồ án cuối kì Trí tuệ nhân tạo · Đề T2 · Nhóm 3
 
-## Mở bản demo
+Thành viên gồm Phạm Thiên Phúc (21110075), Huỳnh Minh Tài (22110068), Nguyễn Huy Thái (MSSV đang cập nhật). Mỗi người phụ trách một thuật toán trong mỗi nhóm. Bảng phân công hiển thị trong ứng dụng.
 
-Mở `web/index.html` trực tiếp hoặc chọn cấu hình `final-rescue` trong preview. Tại C:\AI, có thể chạy:
+## Mở và trình bày
 
-```powershell
-python -m http.server 8775 --bind 127.0.0.1 --directory C:/AI/FINAL_Nhom3_RobotCuuNanRung/web
-```
+Chọn nhánh `Tài` trên GitHub hoặc checkout nhánh này sau khi clone. Mở `web/index.html` bằng trình duyệt. Có thể mở từ thư mục gốc của repo bằng `python -m http.server 8775 --directory web`, sau đó vào `http://127.0.0.1:8775/`.
 
-Truy cập http://127.0.0.1:8775/. Bản đồ đầu tiên khi mở là **Rừng mưa sương mù**. Để làm bảng tay, chọn **Khoảnh rừng nhỏ (chạy tay)**. Chọn bút rồi nhấp một ô, hoặc đưa focus vào lưới, di chuyển bằng mũi tên và nhấn Enter/Space. Home/End đến hai đầu hàng. Bút robot đặt vị trí bắt đầu tùy chỉnh, giữ nguyên lớp địa hình. Bút trạm dời trạm duy nhất. Đặt lại bản đồ khôi phục mẫu, bỏ các nét vẽ trong phiên.
+Chọn bản đồ, chọn **Theo thành viên → Huỳnh Minh Tài**, chọn một nhóm rồi nhấn **Tìm lời giải**. Mở tab **Bảng chạy** để xem các bước. Nếu tìm được đường đi, dùng **Từng bước** hoặc **Chạy robot** và **Tạm dừng**. Bản đồ nhỏ 5 × 6 thích hợp để đối chiếu bảng. Bản đồ 1 × 2 giúp quan sát belief-state và Alpha-Beta. Có thể vẽ lại địa hình bằng chuột, hoặc chọn bút, di chuyển trong lưới bằng phím mũi tên và nhấn Enter hay Space.
 
-## Cấu trúc
+Tại nhánh `Tài`, sáu thuật toán của Tài đã được cài đặt. Những thuật toán của các thành viên khác vẫn giữ cấu hình để nhóm tiếp tục tích hợp. Các nhánh khác có thể chưa chứa mã trên nhánh Tài. Thông tin trong README mô tả bản chạy của nhánh `Tài`.
 
-- `web/index.html` chứa bố cục, mô hình, cảnh rừng SVG, hỏi đáp và JSON-LD.
-- `web/css/{tokens,base,layout,components}.css` định nghĩa token, chữ, bố cục và điều khiển.
-- `web/js/config/{team,algorithms,terrain,maps}.js` chứa thành viên, danh mục thuật toán, biểu tượng, chi phí và bản đồ.
-- `web/js/model/problem.js` chứa bộ năm, mô tả trạng thái, mục tiêu và trọng số đề xuất.
-- `web/js/ui/{map-view,controls,state-panel,trace-view}.js` xử lý bốn vùng tương tác. `web/js/main.js` kết nối các vùng bằng namespace `RescueApp`.
-- `AI_USAGE.md` ghi phạm vi dùng AI. Hai tệp Markdown trong `web/` là bản sao của tài liệu ở thư mục cha, để footer mở được khi phục vụ riêng thư mục web.
+## Mô hình bài toán
 
-## Giả định và những điểm cần chốt
+Với UCS và A*, trạng thái là `(r, c, E, V)`, gồm vị trí, pin và tập nạn nhân chưa cứu. Các nạn nhân `v1`, `v2`, … được đánh số theo thứ tự hàng rồi cột trên bản đồ. Trạng thái đầu ở vị trí robot, pin đầy và chưa cứu ai. Hành động di chuyển bốn hướng, Cứu tại ô nạn nhân và Sạc tại trạm sạc. Không được đi vào vật cản hoặc để pin âm. Đích là cứu hết và về trạm cứu hộ.
 
-- Phân công đề xuất, nhóm sẽ chốt. Mỗi người phụ trách một thuật toán trong mỗi nhóm. Chọn AC-3 cho Thái ở nhóm CSP. AC-3 chỉ lan truyền nhất quán cung. Nếu cần nghiệm đầy đủ trên CSP tổng quát, phải kết hợp tìm kiếm.
-- Mục tiêu cơ sở là cứu hết và **quay về trạm**. Bản đồ, dung lượng 40/96/140 và chi phí địa hình chờ chốt ở giai đoạn 2. Phạt kề lửa/sạt lở là số không âm, chưa ấn định độ lớn. Cứu và Sạc có chi phí hành động 1. Chi phí đường đi và mức pin là hai đại lượng riêng.
-- Bốn hướng đi, tọa độ hiển thị bắt đầu từ 1. Trạng thái ban đầu ở trạm trừ khi người dùng đặt robot riêng. Bản đồ chỉnh tay có thể vô nghiệm. Cấu hình tĩnh đã được kiểm tra tính liên thông, chưa kiểm nghiệm nhiệm vụ theo dung lượng pin.
-- Local search dùng hoán vị thứ tự cứu, có thể chèn trạm sạc. Bốn trọng số mặc định bằng 1, cần thống nhất đơn vị và chuẩn hóa trước khi so sánh. Các tham số trên form chỉ là giá trị khởi đầu.
-- Cần hỏi giảng viên về cách hiểu đối kháng. Bảng đề T2 mô tả phối hợp chia vùng. Để áp dụng Minimax và Alpha-Beta, nhóm đề xuất robot MAX và môi trường bất lợi MIN. Với Expectimax cần thống nhất phân phối tại CHANCE. Chốt điều kiện kết thúc, hệ số Eval và quy ước khoảng cách tới lửa khi không có lửa.
-- Các bảng CSP, AND-OR, belief, online và game cần **đối chiếu lại với slide của cô khi học tới**. Nếu chọn GA sau này thì cũng cần đối chiếu schema GA. Các độ phức tạp dùng b cho hệ số phân nhánh, d cho độ sâu nghiệm nông nhất, m cho độ sâu tối đa, t cho số vòng, D cho cỡ miền, n cho số biến, e cho số cung.
-- Năm học hiển thị 2026–2027 theo ngày triển khai. MSSV của Nguyễn Huy Thái đang cập nhật.
-- Font Barlow Condensed và Be Vietnam Pro nạp qua Google Fonts, có font hệ thống khi mất mạng. Hai ảnh tham chiếu chỉ dùng để chọn không khí, ánh sáng và màu. Tra cứu ui-ux-pro-max gợi ý dashboard chữ rõ, focus nổi bật. Đã tăng độ sáng của chữ phụ, rêu và viền điều khiển để đọc trên nền rừng. Viền panel trang trí nhẹ hơn viền lưới.
+Di chuyển trừ pin theo chi phí địa hình của ô đến. Chi phí đường đi cộng chi phí địa hình, cộng 1 nếu ô đến kề ít nhất một ô cháy hoặc sạt lở. Cứu và Sạc mỗi hành động có chi phí 1, không trừ pin. Đây là giả định cần nhóm thống nhất. Trạm sạc nạp đầy pin. Bản đồ ban đầu có thể sửa và có thể không có lời giải.
 
-## Hợp đồng giai đoạn 2
+| Thuật toán của Tài | Cách thể hiện trong demo |
+|---|---|
+| UCS | Lấy nút có `g` nhỏ nhất. Nút đồng chi phí xử lý theo thứ tự được thêm vào Frontier. Kiểm tra đích khi lấy ra. Bảng có nút lấy ra, Frontier, Explored và `g`. |
+| A* | Thực hiện cùng quy trình với `f = g + h`. Heuristic là khoảng cách Manhattan lớn nhất qua một nạn nhân chưa cứu rồi về trạm. Khi đã cứu hết, dùng Manhattan về trạm. Có thể chọn `h = 0` để đối chiếu UCS. |
+| Simulated Annealing | Trạng thái là thứ tự cứu. Một láng giềng được tạo bằng đổi chỗ hai nạn nhân. Tìm tuyến khả thi cho thứ tự đó bằng A*. `VALUE = −(số bước di chuyển + pin tiêu hao + phạt rủi ro + Σ mức khẩn cấp × thời điểm cứu)` với các trọng số bằng 1. Bảng cho thấy T, current, next, ΔE, p và số ngẫu nhiên r. Cùng seed cho cùng kết quả khi không chạm giới hạn thời gian. |
+| Forward Checking | Gán mỗi nạn nhân vào một lượt khác nhau, lọc miền các biến chưa gán sau mỗi lần gán và quay lui khi miền rỗng. Ràng buộc ưu tiên mức 3 trước mức 1. Một thứ tự đầy đủ được kiểm bằng tìm đường có pin và vật cản. Đây là mô hình một robot, không phải bài phân công nhiều robot. |
+| Belief-state | BFS tìm một chuỗi hành động chung cho mọi vị trí ban đầu có thể. Robot không biết vị trí ban đầu nhưng biết bản đồ và nạn nhân. Belief đầu gồm mọi ô đi được với pin đầy. Va vật cản hoặc ra biên thì đứng yên. Cứu/Sạc ở ô không phù hợp không thay đổi trạng thái. Bảng ghi kích thước belief, hành động và belief mới. |
+| Alpha-Beta | MAX điều khiển robot, MIN chọn giữ nguyên hoặc đặt một cây đổ vào ô kề hợp lệ sau mỗi lượt. Cây không rơi vào trạm, trạm sạc hoặc nạn nhân. Eval là `100 × tổng mức nạn nhân đã cứu − 3 × khoảng cách Manhattan tới mục tiêu gần nhất − chi phí đã đi`. Khi cứu hết và về trạm, Utility là `10000 − chi phí`. Bảng có MAX/MIN, độ sâu, α, β và các nhánh được cắt. |
 
-Gọi `RescueApp.registerAlgorithm(definition)` sau khi cấu hình nền được nạp. Cùng id thay thế bản đăng ký trước. Giữ các trường id, group, owner, name, description, properties, params, objective, traceSchema, studiedInClass và status. Giao diện đọc metadata của thuật toán đang chọn. Hàm run chỉ bổ sung ở giai đoạn 2.
+Những phép thử không thành công được báo Failure hoặc Đạt giới hạn. SA là tối ưu cục bộ nên không đảm bảo tối ưu. Alpha-Beta tìm nước đi theo độ sâu giới hạn và có thể chưa cứu hết khi gặp lặp hay giới hạn. Chi phí trong mô hình Alpha-Beta là chi phí địa hình cộng Cứu/Sạc, chưa cộng phạt kề cháy. Trong belief-state, một hành động thử không làm thay đổi trạng thái có chi phí hiển thị 1. BFS trên belief tối ưu số hành động trong mô hình này, không tối ưu chi phí địa hình.
 
-```js
-// Extend the existing metadata when a solver is ready.
-RescueApp.registerAlgorithm({
-  ...RescueApp.algorithms.get("bfs"),
-  status: "xong",
-  run(problem, params) {
-    // Return the result from the phase-two solver.
-    return solveBfs(problem, params);
-  }
-});
-```
+## Giới hạn và điểm cần thống nhất
 
-`run(problem, params)` trả về `{ status, path, cost, expanded, energyUsed, rescued, trace, objective: { name, direction, value } }`. Status thuộc success, failure, cutoff, stuck hoặc limit, hiển thị Success / Failure / Cutoff / Stuck / Đạt giới hạn. Path là dãy hành động để phát lại. Trace gồm các dòng tương ứng với traceSchema. Schema IDS cần giữ số lượt L. Chỉ bật nút chạy khi đã có bộ điều phối và hàm run thực.
+- UCS/A* dừng sau tối đa 15.000 nút hoặc khoảng 3 giây. Bảng lưu tối đa 200 dòng, Frontier/Explored mỗi dòng hiển thị tối đa 20 nút. Dấu `…` cho biết danh sách bị rút gọn.
+- SA thực hiện tối đa 30 lượt hoặc khoảng 2,5 giây, dừng nếu nhiệt độ dưới 0,01. Tuyến của mỗi thứ tự chỉ được đánh giá khi A* con tìm thấy lời giải trong 6.000 nút hoặc 0,5 giây. Vì có giới hạn thời gian, hai lần cùng seed có thể khác khi máy chạm giới hạn này.
+- Forward Checking kiểm tối đa 60 thứ tự hoặc khoảng 5 giây. Nếu bộ tìm đường đạt giới hạn, kết quả là Đạt giới hạn, không kết luận vô nghiệm. Belief-state giới hạn 2.500 belief hoặc khoảng 3 giây, tối đa 10 nạn nhân. Alpha-Beta giới hạn độ sâu 4, 10.000 nút, 2 giây và 40 lượt.
+- Đề T2 mô tả nhiều robot phối hợp trong hàng Adversarial Search. Mô hình robot đối đầu môi trường là giả định để minh họa Alpha-Beta, cần hỏi giảng viên. Pin, phạt rủi ro, trọng số VALUE, Eval và yêu cầu quay về trạm cũng cần chốt.
+- Bảng Forward Checking, belief-state và game cần đối chiếu thêm với slide của giảng viên. SA, UCS, A* và belief-state đã tham khảo các bài tập cũ của Tài. Các con số, công thức và giới hạn chạy ở trên là quy ước của bản demo.
 
-## Thứ tự triển khai
+## Cấu trúc và vị trí mã
 
-1. Chốt I, A, T, G, C và các chi phí. Tách mô hình thuần khỏi bản đồ đang chỉnh. Viết bảng tay cho mẫu 5 × 6.
-2. Cài BFS và UCS, đối chiếu số bước và chi phí. Cắm kết quả, trace và hoạt ảnh vào UI. Sau đó làm IDS, Greedy, A* và RBFS, so A* với UCS.
-3. Chốt trọng số, seed và cách tính chi phí một tuyến. Cài HC, SA, LBS. Tiếp theo mô hình hóa biến, miền, ràng buộc rồi cài Backtracking, Forward Checking và AC-3.
-4. Thêm kết quả hành động không tất định, belief state, quan sát từng phần và LRTA*. Sau khi giảng viên chốt mô hình đối kháng, triển khai Minimax, Alpha-Beta và Expectimax.
-
-## Tiến độ phân công
-
-Phúc phụ trách BFS, Greedy, Hill Climbing, Backtracking, AND-OR và Minimax. Tài phụ trách UCS, A*, Simulated Annealing, Forward Checking, Belief-state và Alpha-Beta. Thái phụ trách IDS, RBFS, Local Beam Search, AC-3, LRTA* và Expectimax.
-
-Mã nguồn giai đoạn tiếp theo được phát triển trên nhánh của từng thành viên. Nhánh Tài đang phát triển UCS và A*; các chức năng khác vẫn đang chờ cài đặt và kiểm thử. Tham khảo trạng thái và hướng dẫn trong chính nhánh trước khi trình bày.
+- `web/js/config/` chứa thành viên, thuật toán, địa hình và bản đồ. `web/js/model/problem.js` mô tả các nhóm trạng thái và hàm mục tiêu.
+- `web/js/algorithms/route.js` chứa UCS, A*, sinh hành động, kiểm tra đích và lưu bảng Frontier/Explored.
+- `web/js/algorithms/ordering.js` chứa Simulated Annealing và Forward Checking. Các dòng trace được tạo ngay trong vòng lặp hoặc khi gán, quay lui.
+- `web/js/algorithms/belief.js` chứa chuyển trạng thái, hợp nhất belief và BFS trên belief-state.
+- `web/js/algorithms/alpha-beta.js` chứa sinh nước đi MAX/MIN, Eval và hàm đệ quy cắt tỉa.
+- `web/js/ui/` nối kết quả với bảng, trạng thái và hoạt ảnh. `AI_USAGE.md` ghi quá trình dùng AI.
